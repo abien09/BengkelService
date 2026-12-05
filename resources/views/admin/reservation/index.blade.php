@@ -41,7 +41,7 @@
                                     {{ $r->tiket }}
                                 </div>
                                 <div class="text-[11px] text-slate-500 mt-0.5 flex items-center gap-1">
-                                    <span>🗓️</span>
+                                    <x-icon name="calendar" class="h-4 w-4" />
                                     <span>{{ $r->tanggal }} ({{ $r->waktu }})</span>
                                 </div>
                             </td>
@@ -101,7 +101,7 @@
                                             @if(($r->service->status_perbaikan ?? '') == 'Selesai' && !$r->service->invoice)
                                                 <div class="pt-1">
                                                     <a href="{{ route('admin.invoice.create', $r->service->id) }}" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold rounded-lg transition inline-block shadow-xs">
-                                                        📄 Terbitkan Invoice
+                                                        <x-icon name="receipt" class="h-4 w-4" /> Terbitkan Invoice
                                                     </a>
                                                 </div>
                                             @endif
@@ -119,7 +119,7 @@
         <!-- Empty State -->
         <div class="bg-white p-12 text-center rounded-2xl border border-slate-200 space-y-4">
             <div class="w-16 h-16 bg-slate-50 text-slate-400 rounded-full flex items-center justify-center text-3xl mx-auto">
-                📥
+                <x-icon name="inbox" class="h-8 w-8" />
             </div>
             <h3 class="text-base font-bold text-slate-800">Belum Ada Reservasi Masuk</h3>
             <p class="text-xs text-slate-500 max-w-sm mx-auto">

@@ -50,7 +50,8 @@
                             <td class="p-4">
                                 @if(isset($p->bukti_transfer))
                                     <a href="{{ asset('storage/' . $p->bukti_transfer) }}" target="_blank" class="inline-flex items-center gap-1 px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold rounded-lg border border-red-200 transition">
-                                        <span>🖼️ Lihat Bukti</span>
+                                        <x-icon name="image" class="h-4 w-4" />
+                                        <span>Lihat Bukti</span>
                                     </a>
                                 @else
                                     <span class="text-xs text-slate-400 italic">Tanpa Bukti</span>
@@ -98,7 +99,7 @@
         <!-- Empty State -->
         <div class="bg-white p-12 text-center rounded-2xl border border-slate-200 space-y-4">
             <div class="w-16 h-16 bg-slate-50 text-slate-400 rounded-full flex items-center justify-center text-3xl mx-auto">
-                💳
+                <x-icon name="card" class="h-8 w-8" />
             </div>
             <h3 class="text-base font-bold text-slate-800">Belum Ada Transaksi Pembayaran</h3>
             <p class="text-xs text-slate-500 max-w-sm mx-auto">

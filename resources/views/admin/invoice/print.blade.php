@@ -23,7 +23,8 @@
             <span>Kembali</span>
         </a>
         <button onclick="window.print()" class="px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl shadow-md transition cursor-pointer flex items-center gap-2">
-            <span>🖨️ Cetak Struk / Cetak PDF</span>
+            <x-icon name="printer" class="h-4 w-4" />
+            <span>Cetak Struk / Cetak PDF</span>
         </button>
     </div>
 

@@ -37,12 +37,12 @@
                         <tr class="hover:bg-slate-50/80 transition group">
                             <td class="p-5 font-semibold text-slate-900 flex items-center gap-3">
                                 <div class="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center text-sm">
-                                    @if($device->jenis == 'HP') 📱 
-                                    @elseif($device->jenis == 'Laptop') 💻 
-                                    @elseif($device->jenis == 'PC') 🖥️ 
-                                    @elseif($device->jenis == 'Monitor') 🖥️ 
-                                    @elseif($device->jenis == 'Tablet') 📟 
-                                    @else ⚙️ @endif
+                                    @if($device->jenis == 'HP') <x-icon name="phone" class="h-5 w-5" />
+                                    @elseif($device->jenis == 'Laptop') <x-icon name="laptop" class="h-5 w-5" />
+                                    @elseif($device->jenis == 'PC') <x-icon name="monitor" class="h-5 w-5" />
+                                    @elseif($device->jenis == 'Monitor') <x-icon name="monitor" class="h-5 w-5" />
+                                    @elseif($device->jenis == 'Tablet') <x-icon name="tablet" class="h-5 w-5" />
+                                    @else <x-icon name="wrench" class="h-5 w-5" /> @endif
                                 </div>
                                 <span>{{ $device->jenis }}</span>
                             </td>
@@ -79,7 +79,7 @@
         <!-- Empty State -->
         <div class="bg-white p-12 text-center rounded-2xl border border-slate-200 flex flex-col items-center justify-center space-y-4">
             <div class="w-16 h-16 bg-slate-50 text-slate-400 rounded-full flex items-center justify-center text-3xl mb-2">
-                📦
+                <x-icon name="box" class="h-8 w-8" />
             </div>
             <h3 class="text-lg font-bold text-slate-800">Belum Ada Perangkat Terdaftar</h3>
             <p class="text-sm text-slate-500 max-w-md mx-auto leading-relaxed">

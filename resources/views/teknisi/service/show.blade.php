@@ -36,7 +36,7 @@
             <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5">
                 <div class="border-b border-slate-100 pb-4 flex items-center justify-between">
                     <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                        <span>📱</span>
+                        <x-icon name="phone" class="h-5 w-5" />
                         <span>Detail Perangkat & Layanan</span>
                     </h3>
                     <span class="text-[11px] font-mono text-slate-400">Tiket: {{ $service->reservation->tiket }}</span>
@@ -112,7 +112,7 @@
             <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5">
                 <div class="border-b border-slate-100 pb-4">
                     <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                        <span>🧩</span>
+                        <x-icon name="cpu" class="h-5 w-5" />
                         <span>Tambah Item Tambahan (Primary / Secondary Cause)</span>
                     </h3>
                     <p class="text-[11px] text-slate-400 mt-1">Gunakan form ini jika ditemukan indikasi kerusakan komponen pendukung saat pembongkaran.</p>
@@ -179,7 +179,7 @@
                     </div>
 
                     <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-[11px] text-slate-500 flex items-center gap-2">
-                        <span>💡</span>
+                        <x-icon name="lightbulb" class="h-5 w-5" />
                         <span>Estimasi biaya dihitung otomatis oleh sistem: (Harga Part + Flat Rp 50.000 Biaya Jasa Teknisi).</span>
                     </div>
 
@@ -198,7 +198,7 @@
             <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-6">
                 <div>
                     <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                        <span>⚡</span>
+                        <x-icon name="spark" class="h-5 w-5" />
                         <span>Update Progres Pengerjaan (1-Klik)</span>
                     </h3>
                     <p class="text-[11px] text-slate-400 mt-1">Klik tombol di bawah sesuai dengan tahap pengerjaan yang sedang Anda lakukan:</p>
@@ -210,7 +210,7 @@
                             @csrf
                             <input type="hidden" name="deskripsi_progres" value="{{ $option }}">
                             <button type="submit" class="w-full p-3 bg-slate-50 hover:bg-red-50 hover:border-red-300 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 hover:text-red-700 text-left transition flex items-center justify-between group cursor-pointer">
-                                <span>📌 Update: {{ $option }}</span>
+                                <span><x-icon name="pin" class="inline h-4 w-4" /> Update: {{ $option }}</span>
                                 <span class="text-slate-400 group-hover:text-red-600 font-mono text-xs">Kirim ➔</span>
                             </button>
                         </form>
@@ -276,7 +276,7 @@
                 </div>
             @else
                 <div class="p-6 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl text-xs font-semibold text-center flex items-center justify-center gap-2 shadow-xs">
-                    <span>✅ Pekerjaan ini sudah selesai dan berstatus Read-Only.</span>
+                    <span><x-icon name="check" class="inline h-4 w-4" /> Pekerjaan ini sudah selesai dan berstatus Read-Only.</span>
                 </div>
             @endif
 

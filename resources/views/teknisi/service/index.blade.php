@@ -115,7 +115,7 @@
         <!-- Empty State -->
         <div class="bg-white p-12 text-center rounded-2xl border border-slate-200 space-y-4">
             <div class="w-16 h-16 bg-slate-50 text-slate-400 rounded-full flex items-center justify-center text-3xl mx-auto">
-                🛠️
+                <x-icon name="wrench" class="h-8 w-8" />
             </div>
             <h3 class="text-base font-bold text-slate-800">Meja Servis Masih Kosong</h3>
             <p class="text-xs text-slate-500 max-w-sm mx-auto">

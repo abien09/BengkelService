@@ -57,7 +57,7 @@
                             Alamat Email <span class="text-red-500">*</span>
                         </label>
                         <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 text-sm">✉️</span>
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400"><x-icon name="mail" class="h-4 w-4" /></span>
                             <input type="email" name="email" id="email" placeholder="nama@email.com" required value="{{ old('email') }}" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:border-red-600 focus:ring-2 focus:ring-red-600/20 focus:outline-none transition">
                         </div>
                     </div>
@@ -68,7 +68,7 @@
                             Kata Sandi <span class="text-red-500">*</span>
                         </label>
                         <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 text-sm">🔒</span>
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400"><x-icon name="lock" class="h-4 w-4" /></span>
                             <input type="password" name="password" id="password" placeholder="••••••••" required class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:border-red-600 focus:ring-2 focus:ring-red-600/20 focus:outline-none transition">
                         </div>
                     </div>

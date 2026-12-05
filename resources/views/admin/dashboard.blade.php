@@ -27,7 +27,7 @@
                 title="Reservasi Baru" 
                 :value="$totalReservations ?? 0" 
                 subtitle="Menunggu penugasan" 
-                icon="📥" 
+                icon="inbox" 
                 color="amber" 
             />
 
@@ -35,7 +35,7 @@
                 title="Service Aktif" 
                 :value="$activeServices ?? 0" 
                 subtitle="Sedang dikerjakan teknisi" 
-                icon="🛠️" 
+                icon="wrench" 
                 color="blue" 
             />
 
@@ -43,7 +43,7 @@
                 title="Verifikasi Bayar" 
                 :value="$pendingPayments ?? 0" 
                 subtitle="Cek bukti transfer" 
-                icon="💰" 
+                icon="money" 
                 color="red" 
             />
 
@@ -51,7 +51,7 @@
                 title="Stok Part Kritis" 
                 :value="$lowStockItems ?? 0" 
                 subtitle="Perlu restock segera" 
-                icon="📦" 
+                icon="box" 
                 color="emerald" 
             />
         </div>
@@ -63,7 +63,7 @@
         <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-xs hover:border-red-500 transition group flex flex-col justify-between">
             <div class="space-y-3">
                 <div class="w-12 h-12 bg-slate-900 text-white rounded-xl flex items-center justify-center text-xl group-hover:bg-red-600 transition">
-                    📋
+                    <x-icon name="clipboard" class="h-6 w-6" />
                 </div>
                 <h3 class="text-lg font-bold text-slate-900">Reservasi & Penugasan Teknisi</h3>
                 <p class="text-xs text-slate-500 leading-relaxed">
@@ -83,7 +83,7 @@
         <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-xs hover:border-red-500 transition group flex flex-col justify-between">
             <div class="space-y-3">
                 <div class="w-12 h-12 bg-slate-900 text-white rounded-xl flex items-center justify-center text-xl group-hover:bg-red-600 transition">
-                    🧩
+                    <x-icon name="puzzle" class="h-6 w-6" />
                 </div>
                 <h3 class="text-lg font-bold text-slate-900">Stok Inventori & Suku Cadang</h3>
                 <p class="text-xs text-slate-500 leading-relaxed">
@@ -103,7 +103,7 @@
         <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-xs hover:border-red-500 transition group flex flex-col justify-between">
             <div class="space-y-3">
                 <div class="w-12 h-12 bg-slate-900 text-white rounded-xl flex items-center justify-center text-xl group-hover:bg-red-600 transition">
-                    💳
+                    <x-icon name="card" class="h-6 w-6" />
                 </div>
                 <h3 class="text-lg font-bold text-slate-900">Verifikasi Pembayaran Transfer</h3>
                 <p class="text-xs text-slate-500 leading-relaxed">
@@ -127,7 +127,7 @@
         <!-- Peringatan Aturan Bisnis Admin -->
         <div class="lg:col-span-2 bg-slate-900 text-white p-8 rounded-2xl shadow-md space-y-4">
             <div class="flex items-center gap-2 text-red-500 font-mono text-xs font-bold uppercase">
-                <span>⚠️</span>
+                <x-icon name="alert" class="h-4 w-4" />
                 <span>Standar Operasional Prosedur Admin</span>
             </div>
             <h3 class="text-xl font-bold">Aturan Penting Alur Kerja BengkelService</h3>

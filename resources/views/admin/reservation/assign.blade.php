@@ -69,7 +69,7 @@
                     <select name="teknisi_id" id="teknisi_id" required class="w-full pl-4 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:bg-white focus:border-red-500 focus:ring-2 focus:ring-red-500/20 focus:outline-none transition appearance-none cursor-pointer">
                         <option value="" disabled selected>-- Pilih Teknisi --</option>
                         @foreach($teknisiList as $t)
-                            <option value="{{ $t->id }}">👨‍🔧 {{ $t->name }}</option>
+                            <option value="{{ $t->id }}">{{ $t->name }}</option>
                         @endforeach
                     </select>
                     <div class="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-slate-400 text-xs">

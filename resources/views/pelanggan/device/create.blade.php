@@ -28,11 +28,11 @@
                 <div class="relative">
                     <select name="jenis" id="jenis" required class="w-full pl-4 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:bg-white focus:border-red-500 focus:ring-2 focus:ring-red-500/20 focus:outline-none transition appearance-none cursor-pointer">
                         <option value="" disabled selected>-- Pilih Kategori --</option>
-                        <option value="HP">📱 HP / Smartphone</option>
-                        <option value="Laptop">💻 Laptop</option>
-                        <option value="PC">🖥️ PC (Komputer)</option>
-                        <option value="Monitor">🖥️ Monitor</option>
-                        <option value="Tablet">📟 Tablet</option>
+                        <option value="HP">HP / Smartphone</option>
+                        <option value="Laptop">Laptop</option>
+                        <option value="PC">PC (Komputer)</option>
+                        <option value="Monitor">Monitor</option>
+                        <option value="Tablet">Tablet</option>
                     </select>
                     <!-- Custom Arrow Icon for Select -->
                     <div class="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-slate-400">

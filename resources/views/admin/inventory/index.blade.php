@@ -38,7 +38,7 @@
                             <td class="p-4 font-bold text-slate-900">
                                 <div class="flex items-center gap-3">
                                     <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-sm font-mono">
-                                        🧩
+                                        <x-icon name="puzzle" class="h-5 w-5" />
                                     </div>
                                     <span>{{ $inv->nama_part }}</span>
                                 </div>
@@ -78,7 +78,7 @@
         <!-- Empty State -->
         <div class="bg-white p-12 text-center rounded-2xl border border-slate-200 space-y-4">
             <div class="w-16 h-16 bg-slate-50 text-slate-400 rounded-full flex items-center justify-center text-3xl mx-auto">
-                📦
+                <x-icon name="box" class="h-8 w-8" />
             </div>
             <h3 class="text-base font-bold text-slate-800">Inventori Masih Kosong</h3>
             <p class="text-xs text-slate-500 max-w-sm mx-auto">

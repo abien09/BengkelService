@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Reservation;
 use App\Models\Service;
 use App\Models\User;    
+use App\Models\Inventory;
 
 class AdminReservationController extends Controller
 {

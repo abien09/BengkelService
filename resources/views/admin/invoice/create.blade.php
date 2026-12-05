@@ -52,7 +52,7 @@
             <!-- Breakdown Ringkasan Kalkulasi Biaya (ReadOnly) -->
             <div class="space-y-3">
                 <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider font-mono flex items-center gap-2">
-                    <span>🧾</span>
+                    <x-icon name="receipt" class="h-5 w-5" />
                     <span>Rincian Kalkulasi Biaya Sistem</span>
                 </h3>
 
@@ -111,7 +111,8 @@
                         Batal
                     </a>
                     <button type="submit" onclick="return confirm('Apakah Anda yakin ingin MENERBITKAN invoice ini ke pelanggan?')" class="w-full md:w-auto px-8 py-3.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl shadow-md shadow-red-600/20 transition cursor-pointer flex items-center justify-center gap-2">
-                        <span>🚀 Terbitkan & Kirim Invoice</span>
+                        <x-icon name="send" class="h-4 w-4" />
+                        <span>Terbitkan & Kirim Invoice</span>
                     </button>
                 </div>
             </form>

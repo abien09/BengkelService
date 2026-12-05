@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Teknisi;
 
+use Carbon\Carbon;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Service;
@@ -33,6 +34,7 @@ class TeknisiServiceController extends Controller
 
         $deviceType = $service->reservation->device->jenis ?? 'Laptop';
 
+        // Hanya tampilkan stok yang sesuai dengan jenis perangkat (Tablet/Laptop/HP)
         $inventories = Inventory::where('stok', '>', 0)
                         ->where('device_type', $deviceType)
                         ->get();
@@ -49,46 +51,70 @@ class TeknisiServiceController extends Controller
 
         if (!$existingRoot) {
             $jenisService = $service->reservation->jenis_service ?? '';
+            $deviceType   = $service->reservation->device->jenis ?? ''; // Contoh: 'Tablet', 'Laptop', 'HP'
             $partsToDeduct = [];
 
-            if ($jenisService == 'Ganti Kipas Laptop') {
+            // Deteksi kata kunci komponen secara fleksibel (case-insensitive)
+            $serviceLower = strtolower($jenisService);
+
+            if (str_contains($serviceLower, 'kipas')) {
                 $partsToDeduct = [
-                    ['nama_part_keyword' => 'Kipas Laptop', 'qty' => 1],
-                    ['nama_part_keyword' => 'Thermal Paste', 'qty' => 1],
+                    ['keyword' => 'Kipas', 'qty' => 1],
+                    ['keyword' => 'Thermal Paste', 'qty' => 1],
                 ];
-            } elseif (in_array($jenisService, ['LCD Laptop Mati', 'LCD HP Rusak', 'Ganti Layar'])) {
+            } elseif (str_contains($serviceLower, 'lcd') || str_contains($serviceLower, 'layar')) {
                 $partsToDeduct = [
-                    ['nama_part_keyword' => 'LCD', 'qty' => 1],
+                    ['keyword' => 'LCD', 'qty' => 1],
                 ];
-            } elseif (str_contains($jenisService, 'Baterai')) {
+            } elseif (str_contains($serviceLower, 'baterai') || str_contains($serviceLower, 'batre')) {
                 $partsToDeduct = [
-                    ['nama_part_keyword' => 'Baterai', 'qty' => 1],
+                    ['keyword' => 'Baterai', 'qty' => 1],
+                ];
+            } elseif (str_contains($serviceLower, 'ram') || str_contains($serviceLower, 'memori')) {
+                $partsToDeduct = [
+                    ['keyword' => 'RAM', 'qty' => 1],
+                ];
+            } elseif (str_contains($serviceLower, 'ssd') || str_contains($serviceLower, 'harddisk') || str_contains($serviceLower, 'storage')) {
+                $partsToDeduct = [
+                    ['keyword' => 'SSD', 'qty' => 1],
+                ];
+            } elseif (str_contains($serviceLower, 'keyboard') || str_contains($serviceLower, 'tombol')) {
+                $partsToDeduct = [
+                    ['keyword' => 'Keyboard', 'qty' => 1],
+                ];
+            } elseif (str_contains($serviceLower, 'charger') || str_contains($serviceLower, 'konektor') || str_contains($serviceLower, 'port') || str_contains($serviceLower, 'cas')) {
+                $partsToDeduct = [
+                    ['keyword' => 'Konektor Charger', 'qty' => 1],
                 ];
             }
 
             foreach ($partsToDeduct as $rule) {
-                $inventory = Inventory::where('nama_part', 'like', '%' . $rule['nama_part_keyword'] . '%')->first();
+                // Wajib mencocokkan device_type DAN kata kunci di nama_part + stok mencukupi
+                $inventory = Inventory::where('device_type', $deviceType)
+                    ->where('stok', '>=', $rule['qty'])
+                    ->where('nama_part', 'like', '%' . $rule['keyword'] . '%')
+                    ->first();
 
                 if ($inventory) {
                     $biayaPart = $inventory->harga_satuan * $rule['qty'];
                     $estimasiBiaya = $biayaPart + 50000;
 
                     DiagnosisItem::create([
-                        'service_id' => $service->id,
-                        'inventory_id' => $inventory->id,
-                        'nama_tindakan' => 'Root Cause (Otomatis): ' . $inventory->nama_part,
-                        'tipe_cause' => 'Root Cause',
-                        'qty_part' => $rule['qty'],
-                        'estimasi_biaya' => $estimasiBiaya,
+                        'service_id'         => $service->id,
+                        'inventory_id'       => $inventory->id,
+                        'nama_tindakan'      => 'Root Cause (Otomatis): ' . $inventory->nama_part,
+                        'tipe_cause'         => 'Root Cause',
+                        'qty_part'           => $rule['qty'],
+                        'estimasi_biaya'     => $estimasiBiaya,
                         'status_persetujuan' => 'Auto Approved',
-                        'alasan' => 'Dikecualikan otomatis dari jenis service: ' . $jenisService
+                        'alasan'             => 'Terdeteksi otomatis untuk perangkat ' . $deviceType . ' (' . $jenisService . ')'
                     ]);
 
                     $inventory->decrement('stok', $rule['qty']);
 
                     // Catat ke linimasa hanya menggunakan kolom deskripsi_progres
                     $service->serviceProgresses()->create([
-                        'deskripsi_progres' => '[ROOT CAUSE] Otomatis menyiapkan ' . $inventory->nama_part,
+                        'deskripsi_progres' => '[ROOT CAUSE] Otomatis menyiapkan ' . $inventory->nama_part . ' (' . $deviceType . ')',
                     ]);
                 }
             }
@@ -97,39 +123,44 @@ class TeknisiServiceController extends Controller
 
     private function getProgressOptionsByService($jenisService)
     {
-        switch ($jenisService) {
-            case 'Ganti Kipas Laptop':
-                return [
-                    'Membongkar casing belakang laptop',
-                    'Melepaskan soket kipas lama dan membersihkan debu heatsink',
-                    'Mengaplikasikan thermal paste baru',
-                    'Memasang kipas laptop baru dan merakit kembali'
-                ];
-            case 'LCD Laptop Mati':
-            case 'LCD HP Rusak':
-            case 'Ganti Layar':
-                return [
-                    'Membongkar bezel / panel layar perangkat',
-                    'Melepaskan kabel fleksibel LCD yang rusak',
-                    'Memasang LCD pengganti baru',
-                    'Pengujian tampilan layar dan sentuhan (touchscreen)'
-                ];
-            case 'Ganti Baterai Laptop':
-            case 'Ganti Baterai HP':
-                return [
-                    'Membongkar perangkat untuk akses baterai',
-                    'Melepaskan baterai lama yang bermasalah',
-                    'Memasang baterai baru dan menguji daya',
-                    'Merakit kembali perangkat dengan presisi'
-                ];
-            default:
-                return [
-                    'Membongkar perangkat dan pengecekan fisik',
-                    'Pembersihan komponen internal',
-                    'Penggantian komponen / perbaikan jalur',
-                    'Pengujian fungsionalitas akhir'
-                ];
+        $serviceLower = strtolower($jenisService);
+
+        if (str_contains($serviceLower, 'kipas')) {
+            return [
+                'Membongkar casing belakang perangkat',
+                'Melepaskan soket kipas lama dan membersihkan debu heatsink',
+                'Mengaplikasikan thermal paste baru',
+                'Memasang kipas baru dan merakit kembali'
+            ];
+        } elseif (str_contains($serviceLower, 'lcd') || str_contains($serviceLower, 'layar')) {
+            return [
+                'Membongkar bezel / panel layar perangkat',
+                'Melepaskan kabel fleksibel LCD yang rusak',
+                'Memasang LCD pengganti baru',
+                'Pengujian tampilan layar dan sentuhan (touchscreen)'
+            ];
+        } elseif (str_contains($serviceLower, 'baterai') || str_contains($serviceLower, 'batre')) {
+            return [
+                'Membongkar perangkat untuk akses baterai',
+                'Melepaskan baterai lama yang bermasalah',
+                'Memasang baterai baru dan menguji daya',
+                'Merakit kembali perangkat dengan presisi'
+            ];
+        } elseif (str_contains($serviceLower, 'ram') || str_contains($serviceLower, 'memori')) {
+            return [
+                'Membongkar penutup kompartemen memori perangkat',
+                'Melepaskan modul RAM lama / membersihkan slot RAM',
+                'Memasang modul RAM baru sesuai spesifikasi perangkat',
+                'Pengujian pembacaan kapasitas RAM dan stabilitas sistem'
+            ];
         }
+
+        return [
+            'Membongkar perangkat dan pengecekan fisik',
+            'Pembersihan komponen internal',
+            'Penggantian komponen / perbaikan jalur',
+            'Pengujian fungsionalitas akhir'
+        ];
     }
 
     // 3. Update progres 1-Klik / Manual
@@ -149,13 +180,11 @@ class TeknisiServiceController extends Controller
             return back()->with('error', 'Pembaruan gagal. Teks progres tidak boleh kosong.');
         }
 
-        // Update status utama service
         $service->update([
             'status_perbaikan' => 'Dikerjakan',
             'catatan_teknisi'  => $teksProgresTeknisi,
         ]);
 
-        // Simpan entri linimasa HANYA dengan kolom deskripsi_progres
         $service->serviceProgresses()->create([
             'deskripsi_progres' => $teksProgresTeknisi,
         ]);
@@ -206,7 +235,6 @@ class TeknisiServiceController extends Controller
             $service->update(['status_perbaikan' => 'Menunggu Persetujuan']);
         }
 
-        // Catat ke linimasa
         $teksLinimasa = "[{$request->tipe_cause}] {$request->nama_tindakan}. Alasan: " . ($request->alasan ?? 'Pemeriksaan teknisi.');
         $service->serviceProgresses()->create([
             'deskripsi_progres' => $teksLinimasa,
@@ -226,5 +254,35 @@ class TeknisiServiceController extends Controller
         ]);
 
         return back()->with('success', 'Service berhasil diselesaikan!');
+    }
+
+    // 0. Dashboard Metrik KPI Teknisi
+    public function dashboard()
+    {
+        $teknisiId = Auth::id();
+
+        $activeTasksCount = Service::where('teknisi_id', $teknisiId)
+            ->whereIn('status_perbaikan', ['Menunggu Teknisi', 'Dikerjakan'])
+            ->count();
+
+        $pendingApprovalCount = Service::where('teknisi_id', $teknisiId)
+            ->where('status_perbaikan', 'Menunggu Persetujuan')
+            ->count();
+
+        $completedTodayCount = Service::where('teknisi_id', $teknisiId)
+            ->where('status_perbaikan', 'Selesai')
+            ->whereDate('updated_at', \Carbon\Carbon::today())
+            ->count();
+
+        $totalCompletedCount = Service::where('teknisi_id', $teknisiId)
+            ->where('status_perbaikan', 'Selesai')
+            ->count();
+
+        return view('teknisi.dashboard', compact(
+            'activeTasksCount',
+            'pendingApprovalCount',
+            'completedTodayCount',
+            'totalCompletedCount'
+        ));
     }
 }

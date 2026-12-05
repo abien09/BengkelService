@@ -42,11 +42,11 @@
                     <div class="relative">
                         <select name="device_type" id="device_type" required class="w-full pl-4 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:bg-white focus:border-red-500 focus:ring-2 focus:ring-red-500/20 focus:outline-none transition appearance-none cursor-pointer">
                             <option value="" disabled selected>-- Pilih Perangkat --</option>
-                            <option value="HP">📱 HP / Smartphone</option>
-                            <option value="Laptop">💻 Laptop</option>
-                            <option value="PC">🖥️ PC (Komputer)</option>
-                            <option value="Monitor">🖥️ Monitor</option>
-                            <option value="Tablet">📟 Tablet</option>
+                            <option value="HP">HP / Smartphone</option>
+                            <option value="Laptop">Laptop</option>
+                            <option value="PC">PC (Komputer)</option>
+                            <option value="Monitor">Monitor</option>
+                            <option value="Tablet">Tablet</option>
                         </select>
                         <div class="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-slate-400 text-xs">
                             ▼
@@ -54,13 +54,22 @@
                     </div>
                 </div>
 
-                <!-- Input: Jenis / Kategori Part -->
-                <div>
-                    <label for="jenis" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-2">
-                        Jenis / Kategori Part <span class="text-red-500">*</span>
-                    </label>
-                    <input type="text" name="jenis" id="jenis" placeholder="Contoh: LCD, Kipas, Baterai, Thermal Paste" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:border-red-500 focus:ring-2 focus:ring-red-500/20 focus:outline-none transition">
-                </div>
+            <!-- JENIS / KATEGORI PART (Ubah dari input text menjadi dropdown standar) -->
+            <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-2">
+                    Jenis / Kategori Part <span class="text-red-500">*</span>
+                </label>
+                <select name="kategori_part" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    <option value="">-- Pilih Kategori Komponen --</option>
+                    <option value="RAM">RAM / Memori</option>
+                    <option value="LCD">LCD / Layar</option>
+                    <option value="Baterai">Baterai</option>
+                    <option value="Storage">SSD / Harddisk</option>
+                    <option value="Keyboard">Keyboard</option>
+                    <option value="Kipas">Kipas / Cooling</option>
+                    <option value="Konektor">Konektor Charger / Port</option>
+                </select>
+            </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -86,7 +95,7 @@
 
             <!-- Info Box Aturan Sistem -->
             <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-500 flex items-start gap-2.5">
-                <span class="text-sm">💡</span>
+                <x-icon name="lightbulb" class="h-4 w-4" />
                 <p class="leading-relaxed">
                     <strong class="text-slate-800">Aturan Pengurangan Otomatis:</strong> Begitu teknisi menetapkan part ini sebagai Root Cause atau Primary Cause pada suatu proses perbaikan, jumlah stok akan terpotong secara otomatis oleh sistem.
                 </p>

@@ -9,7 +9,7 @@
         <!-- Header Modal -->
         <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-2">
-                <span class="text-xl">⚠️</span>
+                <x-icon name="alert" class="h-5 w-5" />
                 <h3 class="text-base font-bold text-slate-900">{{ $title }}</h3>
             </div>
             <button onclick="closeModal('{{ $id }}')" class="text-slate-400 hover:text-slate-700 text-sm font-bold p-1 transition cursor-pointer">

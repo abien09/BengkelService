@@ -123,7 +123,7 @@
         <!-- 1. Laptop -->
         <div class="min-h-60 p-7 bg-neutral-900 border border-zinc-800 rounded-lg flex flex-col justify-between hover:border-red-600 transition">
           <div class="flex justify-between items-start">
-            <span class="text-red-600 text-2xl">💻</span>
+            <x-icon name="laptop" class="h-6 w-6 text-red-600" />
             <span class="text-stone-400 text-xs font-mono">01</span>
           </div>
           <div class="flex flex-col gap-2 my-4">
@@ -136,7 +136,7 @@
         <!-- 2. HP / Smartphone -->
         <div class="min-h-60 p-7 bg-neutral-900 border border-zinc-800 rounded-lg flex flex-col justify-between hover:border-red-600 transition">
           <div class="flex justify-between items-start">
-            <span class="text-red-600 text-2xl">📱</span>
+            <x-icon name="phone" class="h-6 w-6 text-red-600" />
             <span class="text-stone-400 text-xs font-mono">02</span>
           </div>
           <div class="flex flex-col gap-2 my-4">
@@ -149,7 +149,7 @@
         <!-- 3. PC / Komputer -->
         <div class="min-h-60 p-7 bg-neutral-900 border border-zinc-800 rounded-lg flex flex-col justify-between hover:border-red-600 transition">
           <div class="flex justify-between items-start">
-            <span class="text-red-600 text-2xl">🖥️</span>
+            <x-icon name="monitor" class="h-6 w-6 text-red-600" />
             <span class="text-stone-400 text-xs font-mono">03</span>
           </div>
           <div class="flex flex-col gap-2 my-4">
@@ -162,7 +162,7 @@
         <!-- 4. Monitor -->
         <div class="min-h-60 p-7 bg-neutral-900 border border-zinc-800 rounded-lg flex flex-col justify-between hover:border-red-600 transition">
           <div class="flex justify-between items-start">
-            <span class="text-red-600 text-2xl">🖥️</span>
+            <x-icon name="monitor" class="h-6 w-6 text-red-600" />
             <span class="text-stone-400 text-xs font-mono">04</span>
           </div>
           <div class="flex flex-col gap-2 my-4">
@@ -175,7 +175,7 @@
         <!-- 5. Tablet -->
         <div class="min-h-60 p-7 bg-neutral-900 border border-zinc-800 rounded-lg flex flex-col justify-between hover:border-red-600 transition">
           <div class="flex justify-between items-start">
-            <span class="text-red-600 text-2xl">📟</span>
+            <x-icon name="tablet" class="h-6 w-6 text-red-600" />
             <span class="text-stone-400 text-xs font-mono">05</span>
           </div>
           <div class="flex flex-col gap-2 my-4">
@@ -188,7 +188,7 @@
         <!-- 6. Diagnosis Umum -->
         <div class="min-h-60 p-7 bg-neutral-900 border border-zinc-800 rounded-lg flex flex-col justify-between hover:border-red-600 transition">
           <div class="flex justify-between items-start">
-            <span class="text-red-600 text-2xl">⚙️</span>
+            <x-icon name="wrench" class="h-6 w-6 text-red-600" />
             <span class="text-stone-400 text-xs font-mono">06</span>
           </div>
           <div class="flex flex-col gap-2 my-4">

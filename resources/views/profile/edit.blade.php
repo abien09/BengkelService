@@ -117,7 +117,7 @@
                 <div class="pt-3 border-t border-slate-100 flex justify-end">
                     <button type="submit" class="w-full py-2.5 bg-slate-900 hover:bg-red-600 text-white text-xs font-bold rounded-xl shadow-xs transition cursor-pointer flex items-center justify-center gap-2">
                         <span>Perbarui Kata Sandi</span>
-                        <span>🔒</span>
+                        <x-icon name="lock" class="h-4 w-4" />
                     </button>
                 </div>
             </form>

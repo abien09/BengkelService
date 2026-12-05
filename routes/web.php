@@ -69,7 +69,7 @@ Route::middleware('auth')->group(function () {
 
     // Rute khusus Teknisi
     Route::middleware('role:teknisi')->prefix('teknisi')->name('teknisi.')->group(function () {
-        Route::get('/dashboard', function () { return view('teknisi.dashboard'); })->name('dashboard');
+        Route::get('/dashboard', [TeknisiServiceController::class, 'dashboard'])->name('dashboard');
         Route::get('/services', [TeknisiServiceController::class, 'index'])->name('service.index');
         Route::get('/services/{id}', [TeknisiServiceController::class, 'show'])->name('service.show');
         Route::post('/services/{id}/progress', [TeknisiServiceController::class, 'updateProgress'])->name('service.progress');

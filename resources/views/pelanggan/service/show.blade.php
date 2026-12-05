@@ -51,7 +51,7 @@
             <!-- Card 1: Info Ringkas Perangkat & Teknisi -->
             <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                 <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider font-mono border-b border-slate-100 pb-3 flex items-center gap-2">
-                    <span>📱</span>
+                    <x-icon name="phone" class="h-5 w-5" />
                     <span>Informasi Perangkat</span>
                 </h3>
 
@@ -79,7 +79,7 @@
             <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider font-mono flex items-center gap-2">
-                        <span>🔍</span>
+                        <x-icon name="search" class="h-4 w-4" />
                         <span>Hasil Diagnosis Teknisi</span>
                     </h3>
                     <span class="text-[10px] font-mono text-slate-400">Rincian</span>
@@ -230,7 +230,7 @@
             @if($secondaryCauses->count() > 0)
                 <div class="bg-amber-50/90 border border-amber-200 p-6 rounded-2xl space-y-4 shadow-xs">
                     <div class="flex items-start gap-3">
-                        <span class="text-2xl">⚠️</span>
+                        <x-icon name="alert" class="h-6 w-6" />
                         <div>
                             <h3 class="text-xs font-bold text-amber-900 uppercase tracking-wider font-mono">Persetujuan Komponen Tambahan (Secondary Cause)</h3>
                             <p class="text-xs text-amber-700 mt-1 leading-relaxed">

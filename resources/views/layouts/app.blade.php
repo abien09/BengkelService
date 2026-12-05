@@ -35,20 +35,101 @@
                 @endauth
             </div>
 
-            <!-- Navigasi Dinamis Berdasarkan Aktor -->
+            <!-- Navigasi Dinamis Berdasarkan Aktor (Lengkap & Berurutan Sesuai Alur Kerja) -->
             @auth
-            <nav class="hidden lg:flex items-center gap-1 {{ $isDark ? 'bg-zinc-900 border-zinc-800' : 'bg-slate-100/80 border-slate-200/80' }} p-1.5 rounded-full border text-sm font-medium">
+            <nav class="hidden lg:flex items-center gap-1 {{ $isDark ? 'bg-zinc-900 border-zinc-800' : 'bg-slate-100/80 border-slate-200/80' }} p-1.5 rounded-full border text-xs font-semibold">
+                
+                {{-- ================= ALUR PELANGGAN ================= --}}
                 @if(Auth::user()->role == 'pelanggan')
-                    <a href="{{ route('pelanggan.device.create') }}" class="px-4 py-2 rounded-full hover:bg-red-600 hover:text-white transition {{ $isDark ? 'text-stone-300' : 'text-slate-600' }}">+ Perangkat</a>
-                    <a href="{{ route('pelanggan.reservation.create') }}" class="px-4 py-2 rounded-full hover:bg-red-600 hover:text-white transition {{ $isDark ? 'text-stone-300' : 'text-slate-600' }}">Buat Reservasi</a>
-                    <a href="{{ route('pelanggan.service.index') }}" class="px-4 py-2 rounded-full hover:bg-red-600 hover:text-white transition {{ $isDark ? 'text-stone-300' : 'text-slate-600' }}">Service & Tagihan</a>
+                    @if(Route::has('pelanggan.dashboard'))
+                        <a href="{{ route('pelanggan.dashboard') }}" 
+                           class="px-3.5 py-2 rounded-full transition {{ request()->routeIs('pelanggan.dashboard') ? 'bg-red-600 text-white shadow-xs' : ($isDark ? 'text-stone-300 hover:bg-zinc-800' : 'text-slate-600 hover:bg-white') }}">
+                            Dashboard
+                        </a>
+                    @endif
+
+                    @if(Route::has('pelanggan.device.index'))
+                        <a href="{{ route('pelanggan.device.index') }}" 
+                           class="px-3.5 py-2 rounded-full transition {{ request()->routeIs('pelanggan.device.*') ? 'bg-red-600 text-white shadow-xs' : ($isDark ? 'text-stone-300 hover:bg-zinc-800' : 'text-slate-600 hover:bg-white') }}">
+                            1. Perangkat Saya
+                        </a>
+                    @else
+                        <a href="{{ route('pelanggan.device.create') }}" 
+                           class="px-3.5 py-2 rounded-full transition {{ request()->routeIs('pelanggan.device.*') ? 'bg-red-600 text-white shadow-xs' : ($isDark ? 'text-stone-300 hover:bg-zinc-800' : 'text-slate-600 hover:bg-white') }}">
+                            1. + Perangkat
+                        </a>
+                    @endif
+
+                    <a href="{{ route('pelanggan.reservation.create') }}" 
+                       class="px-3.5 py-2 rounded-full transition {{ request()->routeIs('pelanggan.reservation.*') ? 'bg-red-600 text-white shadow-xs' : ($isDark ? 'text-stone-300 hover:bg-zinc-800' : 'text-slate-600 hover:bg-white') }}">
+                        2. Buat Reservasi
+                    </a>
+
+                    <a href="{{ route('pelanggan.service.index') }}" 
+                       class="px-3.5 py-2 rounded-full transition {{ request()->routeIs('pelanggan.service.*') || request()->routeIs('pelanggan.payment.*') ? 'bg-red-600 text-white shadow-xs' : ($isDark ? 'text-stone-300 hover:bg-zinc-800' : 'text-slate-600 hover:bg-white') }}">
+                        3. Service & Tagihan
+                    </a>
+
+                {{-- ================= ALUR ADMIN ================= --}}
                 @elseif(Auth::user()->role == 'admin')
-                    <a href="{{ route('admin.reservation.index') }}" class="px-4 py-2 rounded-full hover:bg-red-600 hover:text-white transition {{ $isDark ? 'text-stone-300' : 'text-slate-600' }}">Reservasi Masuk</a>
-                    <a href="{{ route('admin.payment.index') }}" class="px-4 py-2 rounded-full hover:bg-red-600 hover:text-white transition {{ $isDark ? 'text-stone-300' : 'text-slate-600' }}">Verifikasi Pembayaran</a>
-                    <a href="{{ route('admin.inventory.index') }}" class="px-4 py-2 rounded-full hover:bg-red-600 hover:text-white transition {{ $isDark ? 'text-stone-300' : 'text-slate-600' }}">Stok Inventori</a>
+                    @if(Route::has('admin.dashboard'))
+                        <a href="{{ route('admin.dashboard') }}" 
+                           class="px-3.5 py-2 rounded-full transition {{ request()->routeIs('admin.dashboard') ? 'bg-red-600 text-white shadow-xs' : ($isDark ? 'text-stone-300 hover:bg-zinc-800' : 'text-slate-600 hover:bg-white') }}">
+                            Dashboard
+                        </a>
+                    @endif
+
+                    <a href="{{ route('admin.reservation.index') }}" 
+                       class="px-3.5 py-2 rounded-full transition {{ request()->routeIs('admin.reservation.*') || request()->routeIs('admin.invoice.*') ? 'bg-red-600 text-white shadow-xs' : ($isDark ? 'text-stone-300 hover:bg-zinc-800' : 'text-slate-600 hover:bg-white') }}">
+                        1. Reservasi & Invoice
+                    </a>
+
+                    @if(Route::has('admin.service.index'))
+                        <a href="{{ route('admin.service.index') }}" 
+                           class="px-3.5 py-2 rounded-full transition {{ request()->routeIs('admin.service.*') ? 'bg-red-600 text-white shadow-xs' : ($isDark ? 'text-stone-300 hover:bg-zinc-800' : 'text-slate-600 hover:bg-white') }}">
+                            2. Pantau Servis
+                        </a>
+                    @endif
+
+                    <a href="{{ route('admin.payment.index') }}" 
+                       class="px-3.5 py-2 rounded-full transition {{ request()->routeIs('admin.payment.*') ? 'bg-red-600 text-white shadow-xs' : ($isDark ? 'text-stone-300 hover:bg-zinc-800' : 'text-slate-600 hover:bg-white') }}">
+                        {{ Route::has('admin.service.index') ? '3.' : '2.' }} Verifikasi Bayar
+                    </a>
+
+                    <a href="{{ route('admin.inventory.index') }}" 
+                       class="px-3.5 py-2 rounded-full transition {{ request()->routeIs('admin.inventory.*') ? 'bg-red-600 text-white shadow-xs' : ($isDark ? 'text-stone-300 hover:bg-zinc-800' : 'text-slate-600 hover:bg-white') }}">
+                        {{ Route::has('admin.service.index') ? '4.' : '3.' }} Stok Inventori
+                    </a>
+
+                    @if(Route::has('admin.user.index'))
+                        <a href="{{ route('admin.user.index') }}" 
+                           class="px-3.5 py-2 rounded-full transition {{ request()->routeIs('admin.user.*') ? 'bg-red-600 text-white shadow-xs' : ($isDark ? 'text-stone-300 hover:bg-zinc-800' : 'text-slate-600 hover:bg-white') }}">
+                            Kelola User
+                        </a>
+                    @endif
+
+                {{-- ================= ALUR TEKNISI ================= --}}
                 @elseif(Auth::user()->role == 'teknisi')
-                    <a href="{{ route('teknisi.service.index') }}" class="px-4 py-2 rounded-full hover:bg-red-600 hover:text-white transition {{ $isDark ? 'text-stone-300' : 'text-slate-600' }}">Daftar Tugas Service</a>
+                    @if(Route::has('teknisi.dashboard'))
+                        <a href="{{ route('teknisi.dashboard') }}" 
+                           class="px-3.5 py-2 rounded-full transition {{ request()->routeIs('teknisi.dashboard') ? 'bg-red-600 text-white shadow-xs' : ($isDark ? 'text-stone-300 hover:bg-zinc-800' : 'text-slate-600 hover:bg-white') }}">
+                            Dashboard
+                        </a>
+                    @endif
+
+                    <a href="{{ route('teknisi.service.index') }}" 
+                       class="px-3.5 py-2 rounded-full transition {{ request()->routeIs('teknisi.service.*') ? 'bg-red-600 text-white shadow-xs' : ($isDark ? 'text-stone-300 hover:bg-zinc-800' : 'text-slate-600 hover:bg-white') }}">
+                        1. Daftar Tugas Service
+                    </a>
+
+                    @if(Route::has('teknisi.inventory.index'))
+                        <a href="{{ route('teknisi.inventory.index') }}" 
+                           class="px-3.5 py-2 rounded-full transition {{ request()->routeIs('teknisi.inventory.*') ? 'bg-red-600 text-white shadow-xs' : ($isDark ? 'text-stone-300 hover:bg-zinc-800' : 'text-slate-600 hover:bg-white') }}">
+                            2. Cek Stok Sparepart
+                        </a>
+                    @endif
                 @endif
+
             </nav>
             @endauth
 
@@ -56,12 +137,12 @@
             <div class="flex items-center gap-4">
                 @auth
                 <div class="flex items-center gap-3 pl-3 border-l {{ $isDark ? 'border-zinc-800' : 'border-slate-200' }}">
-                <div class="text-right hidden sm:block">
-                    <a href="{{ route('profile.edit') }}" class="text-xs font-bold hover:text-red-600 transition">
-                        {{ Auth::user()->name }}
-                    </a>
-                    <div class="text-[10px] uppercase tracking-wide opacity-70">{{ Auth::user()->role }}</div>
-                </div>
+                    <div class="text-right hidden sm:block">
+                        <a href="{{ route('profile.edit') }}" class="text-xs font-bold hover:text-red-600 transition">
+                            {{ Auth::user()->name }}
+                        </a>
+                        <div class="text-[10px] uppercase tracking-wide opacity-70">{{ Auth::user()->role }}</div>
+                    </div>
                     <form action="{{ route('logout') }}" method="POST" class="inline">
                         @csrf
                         <button type="submit" class="px-3.5 py-2 bg-red-950/50 hover:bg-red-600 text-red-400 hover:text-white text-xs font-semibold rounded-lg transition border border-red-900/60 hover:border-red-600 cursor-pointer">
@@ -78,6 +159,50 @@
             </div>
 
         </div>
+
+        <!-- NAVIGASI MOBILE / LAYAR KECIL -->
+        @auth
+        <div class="lg:hidden border-t {{ $isDark ? 'border-zinc-800 bg-zinc-900/90' : 'border-slate-200 bg-slate-100/90' }} px-4 py-2.5 flex items-center gap-2 overflow-x-auto text-xs font-semibold whitespace-nowrap">
+            @if(Auth::user()->role == 'pelanggan')
+                <a href="{{ Route::has('pelanggan.device.index') ? route('pelanggan.device.index') : route('pelanggan.device.create') }}" 
+                   class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('pelanggan.device.*') ? 'bg-red-600 text-white' : ($isDark ? 'text-stone-300 bg-zinc-800' : 'text-slate-600 bg-white') }}">
+                    1. Perangkat
+                </a>
+                <a href="{{ route('pelanggan.reservation.create') }}" 
+                   class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('pelanggan.reservation.*') ? 'bg-red-600 text-white' : ($isDark ? 'text-stone-300 bg-zinc-800' : 'text-slate-600 bg-white') }}">
+                    2. Buat Reservasi
+                </a>
+                <a href="{{ route('pelanggan.service.index') }}" 
+                   class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('pelanggan.service.*') || request()->routeIs('pelanggan.payment.*') ? 'bg-red-600 text-white' : ($isDark ? 'text-stone-300 bg-zinc-800' : 'text-slate-600 bg-white') }}">
+                    3. Service & Tagihan
+                </a>
+            @elseif(Auth::user()->role == 'admin')
+                <a href="{{ route('admin.reservation.index') }}" 
+                   class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('admin.reservation.*') || request()->routeIs('admin.invoice.*') ? 'bg-red-600 text-white' : ($isDark ? 'text-stone-300 bg-zinc-800' : 'text-slate-600 bg-white') }}">
+                    1. Reservasi & Invoice
+                </a>
+                <a href="{{ route('admin.payment.index') }}" 
+                   class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('admin.payment.*') ? 'bg-red-600 text-white' : ($isDark ? 'text-stone-300 bg-zinc-800' : 'text-slate-600 bg-white') }}">
+                    2. Verifikasi Bayar
+                </a>
+                <a href="{{ route('admin.inventory.index') }}" 
+                   class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('admin.inventory.*') ? 'bg-red-600 text-white' : ($isDark ? 'text-stone-300 bg-zinc-800' : 'text-slate-600 bg-white') }}">
+                    3. Stok Inventori
+                </a>
+            @elseif(Auth::user()->role == 'teknisi')
+                <a href="{{ route('teknisi.service.index') }}" 
+                   class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('teknisi.service.*') ? 'bg-red-600 text-white' : ($isDark ? 'text-stone-300 bg-zinc-800' : 'text-slate-600 bg-white') }}">
+                    1. Daftar Tugas Service
+                </a>
+                @if(Route::has('teknisi.inventory.index'))
+                    <a href="{{ route('teknisi.inventory.index') }}" 
+                       class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('teknisi.inventory.*') ? 'bg-red-600 text-white' : ($isDark ? 'text-stone-300 bg-zinc-800' : 'text-slate-600 bg-white') }}">
+                        2. Cek Stok Sparepart
+                    </a>
+                @endif
+            @endif
+        </div>
+        @endauth
     </header>
 
     <!-- KONTEN UTAMA -->

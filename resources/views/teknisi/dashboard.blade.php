@@ -33,7 +33,7 @@
                 <span class="text-[11px] text-amber-600 font-medium mt-1 inline-block">Unit di meja servis</span>
             </div>
             <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition">
-                🛠️
+                <x-icon name="wrench" class="h-6 w-6" />
             </div>
         </div>
 
@@ -61,7 +61,7 @@
                 <span class="text-[11px] text-emerald-600 font-medium mt-1 inline-block">QC Lolos</span>
             </div>
             <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition">
-                ✅
+                <x-icon name="check" class="h-6 w-6" />
             </div>
         </div>
 
@@ -75,7 +75,7 @@
                 <span class="text-[11px] text-slate-500 font-medium mt-1 inline-block">Kumulatif perbaikan</span>
             </div>
             <div class="w-12 h-12 bg-slate-100 text-slate-700 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition">
-                📊
+                <x-icon name="spark" class="h-6 w-6" />
             </div>
         </div>
     </div>
@@ -88,7 +88,7 @@
             <div class="space-y-4">
                 <div class="flex items-center justify-between">
                     <div class="w-14 h-14 bg-slate-900 text-white rounded-2xl flex items-center justify-center text-2xl group-hover:bg-red-600 transition shadow-sm">
-                        🛠️
+                        <x-icon name="wrench" class="h-5 w-5" />
                     </div>
                     <span class="px-3 py-1 bg-red-50 text-red-700 font-mono text-xs font-bold rounded-full border border-red-200">
                         PENGURUSAN TUGAS
@@ -117,7 +117,7 @@
         <div class="bg-slate-900 text-white p-8 rounded-2xl shadow-md space-y-4 flex flex-col justify-between">
             <div>
                 <div class="flex items-center gap-2 text-red-500 font-mono text-xs font-bold uppercase mb-2">
-                    <span>⚡</span>
+                    <x-icon name="spark" class="h-4 w-4" />
                     <span>ALUR PENGERJAAN TEKNISI</span>
                 </div>
                 <h3 class="text-lg font-bold">Panduan Eksekusi Unit</h3>

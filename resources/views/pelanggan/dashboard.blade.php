@@ -26,7 +26,7 @@
         <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs hover:border-red-500 transition group flex flex-col justify-between">
             <div>
                 <div class="w-12 h-12 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
-                    📱
+                    <x-icon name="phone" class="h-6 w-6" />
                 </div>
                 <h3 class="text-lg font-bold text-slate-900">Kelola Perangkat</h3>
                 <p class="text-xs text-slate-500 mt-1 leading-relaxed">Daftarkan jenis, merek, model, dan warna perangkat elektronik milik Anda sebelum melakukan reservasi.</p>
@@ -44,7 +44,7 @@
         <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs hover:border-red-500 transition group flex flex-col justify-between">
             <div>
                 <div class="w-12 h-12 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
-                    📅
+                    <x-icon name="calendar" class="h-6 w-6" />
                 </div>
                 <h3 class="text-lg font-bold text-slate-900">Reservasi Service</h3>
                 <p class="text-xs text-slate-500 mt-1 leading-relaxed">Pilih perangkat terdaftar, tentukan jenis servis spesifik, dan masukkan keluhan awal kerusakan.</p>
@@ -61,7 +61,7 @@
         <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs hover:border-red-500 transition group flex flex-col justify-between">
             <div>
                 <div class="w-12 h-12 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
-                    🔍
+                    <x-icon name="search" class="h-6 w-6" />
                 </div>
                 <h3 class="text-lg font-bold text-slate-900">Lacak & Pembayaran</h3>
                 <p class="text-xs text-slate-500 mt-1 leading-relaxed">Pantau alur pengerjaan teknisi, berikan approval secondary cause, dan bayar tagihan invoice.</p>
@@ -83,7 +83,7 @@
             <p class="text-xs text-slate-400 mt-0.5">Hubungi teknisi kepala kami via WhatsApp bengkel resmi.</p>
         </div>
         <button onclick="alert('Fitur Live Chat WhatsApp akan segera terhubung dengan teknisi piket!')" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-xs font-semibold rounded-lg transition">
-            Chat Teknisi 💬
+            <x-icon name="chat" class="h-4 w-4" /> Chat Teknisi
         </button>
     </div>
 </div>

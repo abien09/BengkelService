@@ -79,7 +79,7 @@
                 <!-- Step 3: Tanggal & Waktu Perkiraan Kedatangan -->
                 <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 space-y-4">
                     <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
-                        <span>🗓️</span>
+                        <x-icon name="calendar" class="h-4 w-4" />
                         <span>Jadwal Kedatangan ke Studio Servis</span>
                     </h3>
                     
@@ -117,7 +117,7 @@
         @else
             <!-- Peringatan jika belum ada perangkat -->
             <div class="p-8 text-center bg-red-50 border border-red-200 rounded-xl space-y-3">
-                <div class="text-3xl">⚠️</div>
+                <x-icon name="alert" class="h-8 w-8" />
                 <h3 class="text-base font-bold text-red-900">Perangkat Belum Didaftarkan</h3>
                 <p class="text-xs text-red-700 max-w-md mx-auto">
                     Sistem mewajibkan Anda mendaftarkan minimal 1 perangkat fisik (HP, Laptop, PC, Monitor, Tablet) sebelum membuat reservasi.
@@ -152,7 +152,7 @@
         let options = [];
 
         if (jenisDevice === 'Laptop') {
-            options = ['Ganti Kipas Laptop', 'LCD Laptop Mati', 'Ganti Baterai Laptop', 'Service Motherboard'];
+            options = ['Ganti Kipas Laptop', 'LCD Laptop Mati', 'Ganti Baterai Laptop', 'Service Motherboard', 'Ganti Thermal Paste', 'Ganti Keyboard', 'Ganti Port Connector'];
         } else if (jenisDevice === 'HP') {
             options = ['LCD HP Rusak', 'Ganti Baterai HP', 'Port Charging Rusak'];
         } else if (jenisDevice === 'PC') {
