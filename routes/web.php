@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\AdminPaymentController;
 use App\Http\Controllers\Admin\AdminInvoiceController;
 use App\Http\Controllers\Admin\AdminReservationController;
 use App\Http\Controllers\Admin\AdminInventoryController;
+use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Teknisi\TeknisiServiceController;
 
 
@@ -65,7 +66,13 @@ Route::middleware('auth')->group(function () {
         Route::get('/inventories', [AdminInventoryController::class, 'index'])->name('inventory.index');
         Route::get('/inventories/create', [AdminInventoryController::class, 'create'])->name('inventory.create');
         Route::post('/inventories', [AdminInventoryController::class, 'store'])->name('inventory.store');
+
+        // Kelola User (Admin, Teknisi, Pelanggan)
+        Route::get('/users', [AdminUserController::class, 'index'])->name('user.index');
+        Route::post('/users', [AdminUserController::class, 'store'])->name('user.store');
+        Route::delete('/users/{id}', [AdminUserController::class, 'destroy'])->name('user.destroy');
     });
+    
 
     // Rute khusus Teknisi
     Route::middleware('role:teknisi')->prefix('teknisi')->name('teknisi.')->group(function () {

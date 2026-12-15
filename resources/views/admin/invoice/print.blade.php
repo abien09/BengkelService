@@ -185,7 +185,7 @@
                     Rp {{ number_format($grandTotal, 0, ',', '.') }}
                 </strong>
                 <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 font-mono font-bold text-[10px] rounded-md uppercase mt-1">
-                    STATUS: {{ strtoupper($invoice->status_pembayaran ?? $invoice->status_bayar ?? 'MENUNGGU PEMBAYARAN') }}
+                    STATUS: {{ strtoupper($invoice->status_pembayaran ?? $invoice->status_bayar ?? 'LUNAS') }}
                 </span>
             </div>
         </div>
