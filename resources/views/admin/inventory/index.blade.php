@@ -18,10 +18,10 @@
         </a>
     </div>
 
-    @if(isset($inventories) &&$inventories->count() > 0)
+    @if(isset($inventories) && $inventories->count() > 0)
         <!-- TAMPILAN KARTU MOBILE (< 768px) -->
         <div class="md:hidden space-y-3">
-            @foreach($inventories as$inv)
+            @foreach($inventories as $inv)
                 <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
                     <div class="flex justify-between items-start gap-3">
                         <div class="flex items-center gap-2.5 min-w-0">
@@ -79,7 +79,7 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 text-sm">
-                        @foreach($inventories as$inv)
+                        @foreach($inventories as $inv)
                         <tr class="hover:bg-slate-50/80 transition">
                             <td class="p-4 font-bold text-slate-900">
                                 <div class="flex items-center gap-3">
