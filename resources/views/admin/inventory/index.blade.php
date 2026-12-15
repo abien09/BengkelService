@@ -1,18 +1,18 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="max-w-6xl mx-auto space-y-6">
+<div class="w-full min-w-0 max-w-6xl mx-auto space-y-6">
     <!-- Header & Action Bar -->
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
+        <div class="min-w-0">
             <div class="flex items-center gap-2 mb-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-red-600 shrink-0"></span>
                 <span class="text-xs font-mono font-bold uppercase tracking-wider text-red-600">[ INVENTORI BENGKEL ]</span>
             </div>
             <h1 class="text-xl sm:text-2xl font-black text-slate-900">Kelola Stok Inventori Part</h1>
             <p class="text-xs text-slate-500 mt-0.5">Daftar suku cadang, ketersediaan unit, harga satuan, dan pemantauan stok kritis.</p>
         </div>
-        <a href="{{ route('admin.inventory.create') }}" class="w-full sm:w-auto justify-center px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl shadow-sm transition flex items-center gap-2">
+        <a href="{{ route('admin.inventory.create') }}" class="w-full sm:w-auto justify-center shrink-0 px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl shadow-sm transition flex items-center gap-2">
             <span class="text-base leading-none">+</span>
             <span>Tambah Part Baru</span>
         </a>
@@ -20,21 +20,21 @@
 
     @if(isset($inventories) && $inventories->count() > 0)
         <!-- TAMPILAN KARTU MOBILE (< 768px) -->
-        <div class="md:hidden space-y-3">
+        <div class="block md:hidden space-y-3 w-full min-w-0">
             @foreach($inventories as $inv)
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
-                    <div class="flex justify-between items-start gap-3">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <div class="w-9 h-9 shrink-0 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
+                <div class="w-full min-w-0 bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
+                    <div class="flex justify-between items-start gap-2.5">
+                        <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                            <div class="w-9 h-9 shrink-0 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center mt-0.5">
                                 <x-icon name="puzzle" class="h-5 w-5" />
                             </div>
-                            <div class="min-w-0">
-                                <div class="text-sm font-bold text-slate-900 truncate">{{ $inv->nama_part }}</div>
-                                <div class="flex items-center gap-1.5 mt-0.5">
+                            <div class="min-w-0 flex-1">
+                                <div class="text-sm font-bold text-slate-900 break-words leading-snug">{{ $inv->nama_part }}</div>
+                                <div class="flex flex-wrap items-center gap-1.5 mt-1">
                                     <span class="px-2 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-semibold rounded uppercase font-mono">
                                         {{ $inv->device_type ?? 'Umum' }}
                                     </span>
-                                    <span class="text-slate-500 text-xs truncate">{{ $inv->jenis }}</span>
+                                    <span class="text-slate-500 text-xs break-words">{{ $inv->jenis }}</span>
                                 </div>
                             </div>
                         </div>
@@ -52,7 +52,7 @@
                         @endif
                     </div>
 
-                    <div class="pt-2.5 border-t border-slate-100 flex justify-between items-center text-xs">
+                    <div class="pt-2.5 border-t border-slate-100 flex justify-between items-center gap-2 text-xs">
                         <div>
                             <span class="text-slate-400">Stok: </span>
                             <strong class="font-mono text-slate-900">{{ $inv->stok }} unit</strong>
