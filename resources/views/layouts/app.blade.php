@@ -2,7 +2,7 @@
     $isDark = View::hasSection('dark_theme');
 @endphp
 <!DOCTYPE html>
-<html lang="id" class="h-full">
+<html lang="id" class="h-full overflow-x-hidden">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,26 +23,26 @@
         }
     </style>
 </head>
-<body class="h-full {{ $isDark ? 'bg-neutral-950 text-stone-100' : 'bg-slate-50 text-slate-800' }} font-sans antialiased flex flex-col justify-between selection:bg-red-600 selection:text-white transition-colors duration-200">
+<body class="min-h-full overflow-x-hidden {{ $isDark ? 'bg-neutral-950 text-stone-100' : 'bg-slate-50 text-slate-800' }} font-sans antialiased flex flex-col justify-between selection:bg-red-600 selection:text-white transition-colors duration-200">
 
     <!-- NAVBAR UTAMA -->
     <header class="sticky top-0 z-40 {{ $isDark ? 'bg-neutral-950/90 border-zinc-800' : 'bg-white/90 border-slate-200' }} backdrop-blur-md border-b shadow-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex justify-between items-center gap-2">
             
             <!-- Brand Logo -->
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                 <a href="{{ url('/') }}" class="flex items-baseline gap-1 group">
-                    <span class="{{ $isDark ? 'text-stone-100' : 'text-slate-900' }} text-2xl font-black tracking-tight group-hover:text-red-600 transition">Bengkel</span>
-                    <span class="text-red-600 text-2xl font-black tracking-tight">Service</span>
+                    <span class="{{ $isDark ? 'text-stone-100' : 'text-slate-900' }} text-xl sm:text-2xl font-black tracking-tight group-hover:text-red-600 transition">Bengkel</span>
+                    <span class="text-red-600 text-xl sm:text-2xl font-black tracking-tight">Service</span>
                 </a>
                 @auth
-                <span class="hidden md:inline-block px-2.5 py-0.5 bg-red-950/80 text-red-400 text-xs font-semibold rounded-full uppercase tracking-wider border border-red-800/60">
+                <span class="hidden sm:inline-block px-2.5 py-0.5 bg-red-950/80 text-red-400 text-[10px] sm:text-xs font-semibold rounded-full uppercase tracking-wider border border-red-800/60">
                     {{ Auth::user()->role }}
                 </span>
                 @endauth
             </div>
 
-            <!-- Navigasi Dinamis Berdasarkan Aktor (Lengkap & Berurutan Sesuai Alur Kerja) -->
+            <!-- Navigasi Dinamis Desktop -->
             @auth
             <nav class="hidden lg:flex items-center gap-1 {{ $isDark ? 'bg-zinc-900 border-zinc-800' : 'bg-slate-100/80 border-slate-200/80' }} p-1.5 rounded-full border text-xs font-semibold">
                 
@@ -141,36 +141,42 @@
             @endauth
 
             <!-- User Profile / Auth Button -->
-            <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2 sm:gap-4">
                 @auth
-                <div class="flex items-center gap-3 pl-3 border-l {{ $isDark ? 'border-zinc-800' : 'border-slate-200' }}">
-                    <div class="text-right hidden sm:block">
-                        <a href="{{ route('profile.edit') }}" class="text-xs font-bold hover:text-red-600 transition">
+                <div class="flex items-center gap-2 sm:gap-3 pl-2 sm:pl-3 border-l {{ $isDark ? 'border-zinc-800' : 'border-slate-200' }}">
+                    <div class="text-right">
+                        <a href="{{ route('profile.edit') }}" class="text-xs font-bold hover:text-red-600 transition block max-w-[90px] sm:max-w-none truncate">
                             {{ Auth::user()->name }}
                         </a>
                         <div class="text-[10px] uppercase tracking-wide opacity-70">{{ Auth::user()->role }}</div>
                     </div>
                     <form action="{{ route('logout') }}" method="POST" class="inline">
                         @csrf
-                        <button type="submit" class="px-3.5 py-2 bg-red-950/50 hover:bg-red-600 text-red-400 hover:text-white text-xs font-semibold rounded-lg transition border border-red-900/60 hover:border-red-600 cursor-pointer">
+                        <button type="submit" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 bg-red-950/50 hover:bg-red-600 text-red-400 hover:text-white text-xs font-semibold rounded-lg transition border border-red-900/60 hover:border-red-600 cursor-pointer">
                             Keluar
                         </button>
                     </form>
                 </div>
                 @else
-                <div class="flex items-center gap-2">
-                    <a href="{{ route('login') }}" class="px-4 py-2 text-sm font-semibold {{ $isDark ? 'text-stone-300' : 'text-slate-700' }} hover:text-red-600 transition">Masuk</a>
-                    <a href="{{ route('register') }}" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold rounded-lg shadow-sm transition">Daftar</a>
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <a href="{{ route('login') }}" class="px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold {{ $isDark ? 'text-stone-300' : 'text-slate-700' }} hover:text-red-600 transition">Masuk</a>
+                    <a href="{{ route('register') }}" class="px-3 py-1.5 sm:px-4 sm:py-2 bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold rounded-lg shadow-sm transition">Daftar</a>
                 </div>
                 @endauth
             </div>
 
         </div>
 
-        <!-- NAVIGASI MOBILE / LAYAR KECIL -->
+        <!-- NAVIGASI MOBILE / LAYAR KECIL (Lengkap dengan Dashboard) -->
         @auth
-        <div class="lg:hidden border-t {{ $isDark ? 'border-zinc-800 bg-zinc-900/90' : 'border-slate-200 bg-slate-100/90' }} px-4 py-2.5 flex items-center gap-2 overflow-x-auto text-xs font-semibold whitespace-nowrap">
+        <div class="lg:hidden border-t {{ $isDark ? 'border-zinc-800 bg-zinc-900/90' : 'border-slate-200 bg-slate-100/90' }} px-4 py-2 flex items-center gap-2 overflow-x-auto text-xs font-semibold whitespace-nowrap">
             @if(Auth::user()->role == 'pelanggan')
+                @if(Route::has('pelanggan.dashboard'))
+                    <a href="{{ route('pelanggan.dashboard') }}" 
+                       class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('pelanggan.dashboard') ? 'bg-red-600 text-white' : ($isDark ? 'text-stone-300 bg-zinc-800' : 'text-slate-600 bg-white') }}">
+                        Dashboard
+                    </a>
+                @endif
                 <a href="{{ Route::has('pelanggan.device.index') ? route('pelanggan.device.index') : route('pelanggan.device.create') }}" 
                    class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('pelanggan.device.*') ? 'bg-red-600 text-white' : ($isDark ? 'text-stone-300 bg-zinc-800' : 'text-slate-600 bg-white') }}">
                     Perangkat
@@ -184,6 +190,12 @@
                     Service & Tagihan
                 </a>
             @elseif(Auth::user()->role == 'admin')
+                @if(Route::has('admin.dashboard'))
+                    <a href="{{ route('admin.dashboard') }}" 
+                       class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('admin.dashboard') ? 'bg-red-600 text-white' : ($isDark ? 'text-stone-300 bg-zinc-800' : 'text-slate-600 bg-white') }}">
+                        Dashboard
+                    </a>
+                @endif
                 <a href="{{ route('admin.reservation.index') }}" 
                    class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('admin.reservation.*') || request()->routeIs('admin.invoice.*') ? 'bg-red-600 text-white' : ($isDark ? 'text-stone-300 bg-zinc-800' : 'text-slate-600 bg-white') }}">
                     Reservasi & Invoice
@@ -203,6 +215,12 @@
                     </a>
                 @endif
             @elseif(Auth::user()->role == 'teknisi')
+                @if(Route::has('teknisi.dashboard'))
+                    <a href="{{ route('teknisi.dashboard') }}" 
+                       class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('teknisi.dashboard') ? 'bg-red-600 text-white' : ($isDark ? 'text-stone-300 bg-zinc-800' : 'text-slate-600 bg-white') }}">
+                        Dashboard
+                    </a>
+                @endif
                 <a href="{{ route('teknisi.service.index') }}" 
                    class="px-3 py-1.5 rounded-full transition {{ request()->routeIs('teknisi.service.*') ? 'bg-red-600 text-white' : ($isDark ? 'text-stone-300 bg-zinc-800' : 'text-slate-600 bg-white') }}">
                     Daftar Tugas Service
@@ -232,7 +250,6 @@
                 </button>
 
                 <div class="flex flex-col items-center text-center">
-                    <!-- Ikon Status -->
                     @if ($isSuccess)
                         <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-500 border border-emerald-500/30 flex items-center justify-center mb-4">
                             <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -270,7 +287,6 @@
                         @endif
                     @endif
 
-                    <!-- Tombol Konfirmasi Tutup -->
                     <button type="button" onclick="closeGlobalModal()" class="mt-6 w-full py-2.5 px-4 {{ $isSuccess ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/20' : 'bg-red-600 hover:bg-red-700 shadow-red-600/20' }} text-white text-xs font-bold rounded-xl shadow-md transition cursor-pointer">
                         Mengerti & Tutup
                     </button>
@@ -290,16 +306,16 @@
     @endif
 
     <!-- KONTEN UTAMA -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col">
-        <div class="w-full flex-1 flex flex-col justify-center">
+    <main class="flex-1 max-w-full w-full overflow-x-hidden mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 flex flex-col">
+        <div class="max-w-7xl w-full mx-auto flex-1 flex flex-col md:justify-center">
             @yield('content')
         </div>
-    </div></main>
+    </main>
 
     <!-- FOOTER -->
-    <footer class="{{ $isDark ? 'bg-neutral-950 border-zinc-800/80 text-stone-500' : 'bg-white border-slate-200 text-slate-500' }} border-t mt-auto py-8 text-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <div class="flex items-center gap-2">
+    <footer class="{{ $isDark ? 'bg-neutral-950 border-zinc-800/80 text-stone-500' : 'bg-white border-slate-200 text-slate-500' }} border-t mt-auto py-6 sm:py-8 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-center sm:text-left gap-3 sm:gap-4">
+            <div class="flex flex-wrap justify-center sm:justify-start items-center gap-1.5 sm:gap-2">
                 <span class="font-bold {{ $isDark ? 'text-stone-200' : 'text-slate-800' }}">BengkelService</span>
                 <span>— Solusi Perbaikan Elektronik Terpercaya</span>
             </div>
