@@ -294,7 +294,7 @@
         <div class="w-full flex-1 flex flex-col justify-center">
             @yield('content')
         </div>
-    </main>
+    </div></main>
 
     <!-- FOOTER -->
     <footer class="{{ $isDark ? 'bg-neutral-950 border-zinc-800/80 text-stone-500' : 'bg-white border-slate-200 text-slate-500' }} border-t mt-auto py-8 text-xs">
