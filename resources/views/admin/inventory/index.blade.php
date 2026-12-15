@@ -9,18 +9,64 @@
                 <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
                 <span class="text-xs font-mono font-bold uppercase tracking-wider text-red-600">[ INVENTORI BENGKEL ]</span>
             </div>
-            <h1 class="text-2xl font-black text-slate-900">Kelola Stok Inventori Part</h1>
+            <h1 class="text-xl sm:text-2xl font-black text-slate-900">Kelola Stok Inventori Part</h1>
             <p class="text-xs text-slate-500 mt-0.5">Daftar suku cadang, ketersediaan unit, harga satuan, dan pemantauan stok kritis.</p>
         </div>
-        <a href="{{ route('admin.inventory.create') }}" class="px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl shadow-sm transition flex items-center gap-2">
+        <a href="{{ route('admin.inventory.create') }}" class="w-full sm:w-auto justify-center px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl shadow-sm transition flex items-center gap-2">
             <span class="text-base leading-none">+</span>
             <span>Tambah Part Baru</span>
         </a>
     </div>
 
-    <!-- Table Container -->
-    @if(isset($inventories) && $inventories->count() > 0)
-        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+    @if(isset($inventories) &&$inventories->count() > 0)
+        <!-- TAMPILAN KARTU MOBILE (< 768px) -->
+        <div class="md:hidden space-y-3">
+            @foreach($inventories as$inv)
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
+                    <div class="flex justify-between items-start gap-3">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-9 h-9 shrink-0 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
+                                <x-icon name="puzzle" class="h-5 w-5" />
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-sm font-bold text-slate-900 truncate">{{ $inv->nama_part }}</div>
+                                <div class="flex items-center gap-1.5 mt-0.5">
+                                    <span class="px-2 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-semibold rounded uppercase font-mono">
+                                        {{ $inv->device_type ?? 'Umum' }}
+                                    </span>
+                                    <span class="text-slate-500 text-xs truncate">{{ $inv->jenis }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        @if($inv->stok <= 2)
+                            <span class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-red-50 text-red-700 text-[10px] font-bold rounded-full border border-red-200 animate-pulse">
+                                <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
+                                Kritis
+                            </span>
+                        @else
+                            <span class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-bold rounded-full border border-emerald-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                Tersedia
+                            </span>
+                        @endif
+                    </div>
+
+                    <div class="pt-2.5 border-t border-slate-100 flex justify-between items-center text-xs">
+                        <div>
+                            <span class="text-slate-400">Stok: </span>
+                            <strong class="font-mono text-slate-900">{{ $inv->stok }} unit</strong>
+                        </div>
+                        <div class="font-mono font-bold text-slate-900">
+                            Rp {{ number_format($inv->harga_satuan, 0, ',', '.') }}
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
+        <!-- TAMPILAN TABEL DESKTOP (>= 768px) -->
+        <div class="hidden md:block bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
@@ -33,7 +79,7 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 text-sm">
-                        @foreach($inventories as $inv)
+                        @foreach($inventories as$inv)
                         <tr class="hover:bg-slate-50/80 transition">
                             <td class="p-4 font-bold text-slate-900">
                                 <div class="flex items-center gap-3">
@@ -76,7 +122,7 @@
         </div>
     @else
         <!-- Empty State -->
-        <div class="bg-white p-12 text-center rounded-2xl border border-slate-200 space-y-4">
+        <div class="bg-white p-8 sm:p-12 text-center rounded-2xl border border-slate-200 space-y-4">
             <div class="w-16 h-16 bg-slate-50 text-slate-400 rounded-full flex items-center justify-center text-3xl mx-auto">
                 <x-icon name="box" class="h-8 w-8" />
             </div>

@@ -9,17 +9,60 @@
                 <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
                 <span class="text-xs font-mono font-bold uppercase tracking-wider text-red-600">[ RIWAYAT PERBAIKAN ]</span>
             </div>
-            <h1 class="text-2xl font-black text-slate-900">Daftar Service & Tagihan</h1>
+            <h1 class="text-xl sm:text-2xl font-black text-slate-900">Daftar Service & Tagihan</h1>
             <p class="text-xs text-slate-500 mt-0.5">Pantau status pengerjaan teknisi secara real-time dan selesaikan pembayaran invoice Anda.</p>
         </div>
-        <a href="{{ route('pelanggan.reservation.create') }}" class="px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-xl shadow-sm transition flex items-center gap-1.5">
+        <a href="{{ route('pelanggan.reservation.create') }}" class="w-full sm:w-auto justify-center px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-xl shadow-sm transition flex items-center gap-1.5">
             <span>+ Buat Service Baru</span>
         </a>
     </div>
 
-    <!-- Tabel Daftar Service -->
     @if(isset($services) && $services->count() > 0)
-        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+        <!-- TAMPILAN KARTU MOBILE (< 768px) -->
+        <div class="md:hidden space-y-3">
+            @foreach($services as $serv)
+                @php
+                    $status = strtolower($serv->status_perbaikan ?? 'proses');
+                @endphp
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
+                    <div class="flex justify-between items-start gap-2">
+                        <div>
+                            <div class="font-mono font-bold text-xs text-slate-900">#SRV-{{ str_pad($serv->id, 4, '0', STR_PAD_LEFT) }}</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">{{ $serv->created_at ? $serv->created_at->format('d M Y, H:i') : '-' }} WIB</div>
+                        </div>
+                        <div>
+                            @if($status == 'selesai' || $status == 'lunas')
+                                <x-badge type="success">Selesai</x-badge>
+                            @elseif(str_contains($status, 'menunggu') || str_contains($status, 'approval'))
+                                <x-badge type="danger" :pulse="true">Persetujuan Komponen</x-badge>
+                            @else
+                                <x-badge type="warning">Sedang Dikerjakan</x-badge>
+                            @endif
+                        </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-100 space-y-1">
+                        <div class="text-sm font-bold text-slate-900">
+                            {{ $serv->reservation->device->jenis ?? 'Device' }} - 
+                            {{ $serv->reservation->device->merek ?? '' }} {{ $serv->reservation->device->model ?? '' }}
+                        </div>
+                        <div class="text-xs text-slate-600">
+                            {{ $serv->reservation->jenis_service ?? 'Diagnosis Menyeluruh' }}
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <a href="{{ route('pelanggan.service.show', $serv->id) }}" class="w-full justify-center px-3.5 py-2.5 bg-slate-900 hover:bg-red-600 text-white text-xs font-semibold rounded-xl transition inline-flex items-center gap-1.5 shadow-xs">
+                            <span>Lacak Progres</span>
+                            <span>➔</span>
+                        </a>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
+        <!-- TAMPILAN TABEL DESKTOP (>= 768px) -->
+        <div class="hidden md:block bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
@@ -50,7 +93,6 @@
                                     $status = strtolower($serv->status_perbaikan ?? 'proses');
                                 @endphp
 
-                                <!-- Penerapan Komponen Badge Status Reusable -->
                                 @if($status == 'selesai' || $status == 'lunas')
                                     <x-badge type="success">Selesai</x-badge>
                                 @elseif(str_contains($status, 'menunggu') || str_contains($status, 'approval'))
@@ -73,7 +115,7 @@
         </div>
     @else
         <!-- Empty State -->
-        <div class="bg-white p-12 text-center rounded-2xl border border-slate-200 space-y-4">
+        <div class="bg-white p-8 sm:p-12 text-center rounded-2xl border border-slate-200 space-y-4">
             <div class="w-16 h-16 bg-slate-50 text-slate-400 rounded-full flex items-center justify-center text-3xl mx-auto">
                 <x-icon name="search" class="h-8 w-8" />
             </div>
