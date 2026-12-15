@@ -18,4 +18,4 @@ RUN rm -rf public/storage \
 
 EXPOSE 8080
 
-CMD php artisan config:clear; php artisan route:clear; php artisan view:clear; php -S 0.0.0.0:${PORT:-8080} -t public
+CMD php artisan config:clear; php artisan route:clear; php artisan view:clear; php -S 0.0.0.0:${PORT:-8080} -t public vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
