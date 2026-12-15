@@ -11,11 +11,10 @@ COPY . .
 
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
-RUN rm -rf public/storage \
-    && mkdir -p storage/app/public storage/framework/{sessions,views,cache} storage/logs bootstrap/cache \
+RUN mkdir -p storage/app/public storage/framework/{sessions,views,cache} storage/logs bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache \
-    && php artisan storage:link
+    && php artisan storage:link --force
 
 EXPOSE 8080
 
-CMD php artisan config:clear; php artisan route:clear; php artisan view:clear; php -S 0.0.0.0:${PORT:-8080} -t public vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
+CMD php artisan config:clear && php artisan route:clear && php artisan view:clear && php -S 0.0.0.0:${PORT:-8080} -t public vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
