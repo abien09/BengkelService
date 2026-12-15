@@ -22,10 +22,16 @@
     </div>
 
     <!-- 2. Kartu Metrik Menggunakan Komponen Reusable -->
+        @php
+            $totalReservations = $totalReservations ?? \App\Models\Reservation::whereIn('status_reservasi', ['Menunggu Konfirmasi', 'Pending', 'Menunggu'])->count();
+            $activeServices    = $activeServices ?? \App\Models\Service::whereNotIn('status_perbaikan', ['Selesai', 'Completed', 'Dibatalkan'])->count();
+            $pendingPayments   = $pendingPayments ?? \App\Models\Payment::whereIn('status_pembayaran', ['Menunggu Verifikasi', 'Pending', 'Menunggu'])->count();
+            $lowStockItems     = $lowStockItems ?? \App\Models\Inventory::where('stok', '<=', 2)->count();
+        @endphp
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <x-stat-card 
                 title="Reservasi Baru" 
-                :value="$totalReservations ?? 0" 
+                :value="$totalReservations" 
                 subtitle="Menunggu penugasan" 
                 icon="inbox" 
                 color="amber" 
@@ -33,7 +39,7 @@
 
             <x-stat-card 
                 title="Service Aktif" 
-                :value="$activeServices ?? 0" 
+                :value="$activeServices" 
                 subtitle="Sedang dikerjakan teknisi" 
                 icon="wrench" 
                 color="blue" 
@@ -41,7 +47,7 @@
 
             <x-stat-card 
                 title="Verifikasi Bayar" 
-                :value="$pendingPayments ?? 0" 
+                :value="$pendingPayments" 
                 subtitle="Cek bukti transfer" 
                 icon="money" 
                 color="red" 
@@ -49,13 +55,12 @@
 
             <x-stat-card 
                 title="Stok Part Kritis" 
-                :value="$lowStockItems ?? 0" 
+                :value="$lowStockItems" 
                 subtitle="Perlu restock segera" 
                 icon="box" 
                 color="emerald" 
             />
         </div>
-
     <!-- 3. Akses Menu Utama (Main Action Grid) -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         
