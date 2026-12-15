@@ -11,9 +11,10 @@ COPY . .
 
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
-RUN mkdir -p storage/app/public storage/framework/{sessions,views,cache} storage/logs bootstrap/cache \
+RUN rm -rf public/storage \
+    && mkdir -p storage/app/public storage/framework/{sessions,views,cache} storage/logs bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache \
-    && php artisan storage:link --force
+    && ln -s /app/storage/app/public /app/public/storage
 
 EXPOSE 8080
 
