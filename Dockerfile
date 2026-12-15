@@ -9,9 +9,9 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 WORKDIR /app
 COPY . .
 
-RUN composer install --no-dev --optimize-autoloader --no-interaction
-
-RUN rm -rf public/storage \
+RUN rm -f .env \
+    && composer install --no-dev --optimize-autoloader --no-interaction \
+    && rm -rf public/storage \
     && mkdir -p storage/app/public storage/framework/{sessions,views,cache} storage/logs bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache \
     && ln -s /app/storage/app/public /app/public/storage
